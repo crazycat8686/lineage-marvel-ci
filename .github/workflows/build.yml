@@ -40,15 +40,18 @@ jobs:
           git config --global user.name "crazycat8686"
           git config --global user.email "crazycat8686@https://github.com"
           git lfs install
-          repo init -u https://github.com -b lineage-24.0 --depth=1 --git-lfs
+          GH="https://github.com"
+          repo init -u "${GH}/LineageOS/android.git" -b lineage-24.0 --depth=1 --git-lfs
           repo sync -c -j$(nproc --all) --force-sync --no-clone-bundle --no-tags --optimized-fetch --prune
 
       - name: 4. Clone Android 17 Device, Hardware & Vendor Trees
         run: |
           cd ~/lineage
-          git clone --depth=1 -b evox-a17 https://github.com device/motorola/marvel
-          git clone --depth=1 -b lineage-24.0 https://github.com hardware/motorola
-          git clone --depth=1 -b android-16 https://github.com vendor/motorola/marvel
+          GH="https://github.com"
+          git clone --depth=1 -b evox-a17 "${GH}/crazycat8686/android_device_motorola_avenger.git" device/motorola/marvel
+          git clone --depth=1 -b lineage-24.0 "${GH}/LineageOS/android_hardware_motorola.git" hardware/motorola
+          git clone --depth=1 -b android-16 "${GH}/shripad-jyothinath/android_vendor_motorola_marvel.git" vendor/motorola/marvel
+
 
       - name: 5. Compile Target
         run: |
